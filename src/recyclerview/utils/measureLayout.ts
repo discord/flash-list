@@ -1,4 +1,6 @@
-import { PixelRatio, View } from "react-native";
+import { PixelRatio } from "react-native";
+
+import type { CompatView } from "../components/CompatView";
 
 interface Layout {
   x: number;
@@ -20,7 +22,7 @@ interface Size {
  * @param view - The React Native View component to measure
  * @returns An object containing x, y, width, and height measurements
  */
-function measureLayout(view: View, oldLayout: Layout | undefined) {
+function measureLayout(view: CompatView, oldLayout: Layout | undefined) {
   // const layout = view.unstable_getBoundingClientRect();
   // layout.width = roundOffPixel(layout.width);
   // layout.height = roundOffPixel(layout.height);
@@ -37,8 +39,8 @@ function measureLayout(view: View, oldLayout: Layout | undefined) {
  * @returns An object containing x, y, width, and height measurements
  */
 function measureLayoutRelative(
-  view: View,
-  relativeTo: View,
+  view: CompatView,
+  relativeTo: CompatView,
   oldLayout: Layout | undefined
 ) {
   const layout = { x: 0, y: 0, width: 0, height: 0 };
@@ -100,7 +102,7 @@ export function roundOffPixel(value: number): number {
  * @param view - The React Native View component to measure
  * @returns An object containing width and height
  */
-export function measureParentSize(view: View): Size {
+export function measureParentSize(view: CompatView): Size {
   const layout = measureLayout(view, undefined);
   return { width: layout.width, height: layout.height };
 }
@@ -113,8 +115,8 @@ export function measureParentSize(view: View): Size {
  * @returns
  */
 export function measureFirstChildLayout(
-  childContainerView: View,
-  parentView: View
+  childContainerView: CompatView,
+  parentView: CompatView
 ): Layout {
   return measureLayoutRelative(childContainerView, parentView, undefined);
 }
@@ -127,7 +129,7 @@ export function measureFirstChildLayout(
  * @returns
  */
 export function measureItemLayout(
-  item: View,
+  item: CompatView,
   oldLayout: Layout | undefined
 ): Layout {
   return measureLayout(item, oldLayout);

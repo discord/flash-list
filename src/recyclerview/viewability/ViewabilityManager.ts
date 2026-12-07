@@ -1,4 +1,4 @@
-import { ViewabilityConfig } from "react-native";
+import type { ViewabilityConfig } from "react-native";
 
 import { RecyclerViewManager } from "../RecyclerViewManager";
 

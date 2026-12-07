@@ -1,5 +1,5 @@
 import type React from "react";
-import {
+import type {
   StyleProp,
   ScrollViewProps,
   ViewabilityConfig,
@@ -53,7 +53,13 @@ export type ViewabilityConfigCallbackPairs<TItem> =
   ViewabilityConfigCallbackPair<TItem>[];
 
 export interface FlashListProps<TItem>
-  extends Omit<ScrollViewProps, "maintainVisibleContentPosition"> {
+  extends Omit<
+    ScrollViewProps,
+    // Both are redeclared below. With the Strict TypeScript API,
+    // ScrollViewProps types `horizontal` as `boolean`, which rejects the
+    // `null` that FlashList accepts.
+    "maintainVisibleContentPosition" | "horizontal"
+  > {
   /**
    * Takes an item from `data` and renders it into the list. Typical usage:
    * ```ts

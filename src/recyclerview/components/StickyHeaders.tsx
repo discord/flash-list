@@ -27,7 +27,7 @@ import { CompatAnimatedView } from "./CompatView";
  */
 export interface StickyHeaderProps<TItem> {
   /** Array of indices that should have sticky headers */
-  stickyHeaderIndices: number[];
+  stickyHeaderIndices: readonly number[];
   /** Offset from the top where sticky headers should stick (in pixels) */
   stickyHeaderOffset: number;
   /** Sticky header change handler */
